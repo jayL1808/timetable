@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>비행시간표</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f2f4f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a101c" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="비행시간표">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- 잠금 화면: 처음 한 번만 -->
+<div id="lock" hidden>
+  <div class="lock-in">
+    <img class="lock-icon" src="icons/icon-180.png" alt="" width="76" height="76">
+    <div class="lock-title">Timetable</div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="lock-msg" id="lockMsg" role="status">비밀번호 · 처음 한 번만 입력하면 돼요</div>
+    <div class="pad" id="pad"></div>
+  </div>
+</div>
+
+<!-- 첫 화면 -->
+<main id="main" hidden>
+  <div class="wrap">
+    <section class="title-card" id="titleCard"></section>
+    <div class="seg ed-seg" id="edSeg"></div>
+    <form class="search glass" id="searchForm" role="search" autocomplete="off">
+      <span class="ico" data-ico="search"></span>
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" placeholder="도시 · 공항코드 · 편명 (예: 방콕, LAX, 657)" aria-label="검색" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <button type="button" id="qClear" class="q-clear" aria-label="검색어 지우기" hidden><span class="ico" data-ico="x"></span></button>
+    </form>
+    <div id="browse">
+      <div class="jump-row"><button class="jump glass" id="jump"><span class="ico" data-ico="info"></span><span>변동내역 · 사용설명</span><span class="ico dim" data-ico="down"></span></button></div>
+      <div class="regions" id="regions"></div>
+      <section class="card fold" id="fold">
+        <button class="fold-head" id="foldHead" aria-expanded="false">
+          <span class="tile"><span class="ico" data-ico="i"></span></span>
+          <span class="fold-title">변동내역 · 사용설명</span>
+          <span class="spacer"></span>
+          <span class="fold-note" id="foldNote">펼치기</span>
+          <span class="ico chev" data-ico="chevdown"></span>
+        </button>
+        <div class="fold-body" id="foldBody" hidden>
+          <div class="seg" id="foldSeg"></div>
+          <div id="foldContent"></div>
+        </div>
+      </section>
+    </div>
+    <div id="results" hidden></div>
+  </div>
+</main>
+
+<!-- 지역 화면 -->
+<main id="region" hidden>
+  <header class="bar">
+    <button class="bar-btn glass" id="back" aria-label="뒤로"><span class="ico" data-ico="back"></span></button>
+    <div class="bar-title" id="regionTitle"></div>
+    <label class="ed-menu glass"><span id="edLabel"></span><span class="ico" data-ico="updown"></span><select id="edSel" aria-label="판 고르기"></select></label>
+  </header>
+  <div class="wrap"><div class="grid" id="grid"></div></div>
+  <nav class="index glass" id="index" hidden></nav>
+</main>
+
+<button class="toast glass" id="toast" hidden>새 자료가 있어요 · 눌러서 새로 고침</button>
+<div class="fatal" id="fatal" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
